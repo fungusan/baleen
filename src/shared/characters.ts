@@ -129,6 +129,6 @@ const assetVersion = () => {
 /** The idle render for one outfit; she has no other drawings. */
 export const artURL = (id: CharacterId) => `characters/${id}/full.webp?v=${assetVersion()}`;
 /** Outfits that also ship a looped idle clip, played in place of the still. */
-const LOOPS: ReadonlySet<CharacterId> = new Set(['baleen']);
+const LOOPS: ReadonlySet<CharacterId> = new Set(['baleen', 'baleen-kimi', 'baleen-flash']);
 export const loopURL = (id: CharacterId): string | null =>
   LOOPS.has(id) ? `characters/${id}/idle.webm?v=${assetVersion()}` : null;
