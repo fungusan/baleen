@@ -509,6 +509,18 @@ h1 {
 .study-row:hover {
   background: var(--sunken-hover);
 }
+/* Inside the Study card the Wiki row is a row, not its own sunken tile. */
+.study-card .study-row {
+  padding: 7px 0;
+  background: transparent;
+  border-radius: 0;
+}
+.study-card .study-row:hover {
+  background: transparent;
+}
+.study-card .study-row:hover strong {
+  color: var(--accent-text);
+}
 .booktile {
   display: grid;
   flex: none;
@@ -581,11 +593,12 @@ h1 {
   align-items: center;
   gap: 6px;
 }
-/* Study leads with Wiki; the two page tools stay small and neutral beneath it. */
+/* Study leads with Wiki; the two page tools share its card as small neutral buttons. */
 .tools {
   display: flex;
-  gap: 6px;
-  margin-top: 8px;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  padding: 1px 0 6px;
 }
 .primary,
 .secondary {
@@ -631,7 +644,8 @@ h1 {
   overflow-wrap: anywhere;
 }
 #study-status {
-  margin-top: 8px;
+  flex: 1 1 100%;
+  font-size: 10px;
 }
 #study-status:empty {
   display: none;

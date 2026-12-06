@@ -81,9 +81,10 @@ app.innerHTML = `<header class="top"><img id="portrait" class="portrait" src="ic
 </main>
 <main id="view-study" class="view" hidden>
 <div class="view-head"><button id="study-back" class="back" type="button"><span class="chev" aria-hidden="true"></span>Back</button><span class="view-title">Study</span></div>
+<section class="card study-card">
 <button id="wiki-open" class="study-row" type="button"><span class="booktile" aria-hidden="true"><svg viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h8l4 4v13H6z"/><path d="M14 3.5v4h4"/><path d="M9 12h6M9 15.5h4"/></g></svg></span><span class="study-text"><strong>Wiki for Obsidian</strong><small>Compile this page into linked notes</small></span><span class="chev" aria-hidden="true"></span></button>
-<div class="tools"><button id="study-summarize" class="chip-button" type="button">Summarize</button><button id="study-keywords" class="chip-button" type="button">Keywords</button></div>
-<p id="study-status" class="hint" role="status">${STUDY_HINT}</p>
+<div class="tools"><button id="study-summarize" class="chip-button" type="button">Summarize</button><button id="study-keywords" class="chip-button" type="button">Keywords</button><p id="study-status" class="hint" role="status">${STUDY_HINT}</p></div>
+</section>
 <p class="sec">Chats</p>
 <section class="card list chat-menu" aria-label="Chats">
 <div class="chat-group"><button id="reading-toggle" class="chat-toggle" type="button" aria-expanded="false" aria-controls="reading-actions"><span>Reading chat</span><span class="chev" aria-hidden="true"></span></button><div id="reading-actions" class="chat-actions" hidden><button id="export-talk" class="chat-action" type="button" aria-label="Export reading chat">Export</button><button id="clear-talk" class="chat-action" type="button" aria-label="Clear reading chat">Clear</button></div></div>
