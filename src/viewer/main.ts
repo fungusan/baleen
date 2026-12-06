@@ -209,9 +209,7 @@ async function start() {
       withCredentials: true,
       cMapUrl: chrome.runtime.getURL('pdf/cmaps/'),
       cMapPacked: true,
-      standardFontDataUrl: chrome.runtime.getURL('pdf/standard_fonts/'),
       wasmUrl: chrome.runtime.getURL('pdf/wasm/'),
-      iccUrl: chrome.runtime.getURL('pdf/iccs/'),
     }).promise;
   } catch (error) {
     const name = error instanceof Error ? error.name : '';

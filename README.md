@@ -2,7 +2,7 @@
 
 ![Baleen — chat with the page you're reading](store/promo/readme-hero.png)
 
-A Manifest V3 Chromium extension (`2.1.0`): a whale companion on every HTTP(S) page who chats about
+A Manifest V3 Chromium extension (`2.2.0`): a whale companion on every HTTP(S) page who chats about
 what you highlight, summarizes the page, and compiles it into an Obsidian wiki — through your own
 DeepSeek, Kimi, Qwen, GLM, or MiniMax key. Top-level PDFs open in the bundled reader with the same
 selection chat.
@@ -165,10 +165,14 @@ not mount there.
 The file is fetched directly from the site with its cookies and never uploaded. Only the text you
 trigger is sent.
 
-`public/pdf/` holds the worker, CMaps, fonts, WASM decoders, and ICC profiles from `pdfjs-dist`
-6.4.299 (Apache-2.0, license included).
+`public/pdf/` holds the worker, CMaps and WASM decoders from `pdfjs-dist` 6.4.299 (Apache-2.0,
+license included). Fontless PDFs fall back to system fonts, and colour management uses sRGB.
 
 ## Release notes
+
+**2.2.0** — Qwen, GLM and MiniMax move to their current models, with saved keys and outfits carried
+over; the Pumpkin and Fan outfits gain looping idle clips; the Study page groups its tools with the
+Wiki row.
 
 **2.1.0** — replies stream in as they are written. Study compiles several tabs into one wiki
 session, memory moves as JSON and saves to `Baleen/memory.md`, and keys can be tested from the
