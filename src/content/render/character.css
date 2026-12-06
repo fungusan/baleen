@@ -26,6 +26,21 @@
   user-select: none;
   pointer-events: none;
 }
+/* Outfits with a clip swap the still for it once it can play; never both at once, or the figure
+   would double under the clip's transparent background. */
+.fg-loop {
+  visibility: hidden;
+}
+.fg-character[data-motion='video'][data-loop-ready='true'] .fg-loop {
+  visibility: visible;
+}
+.fg-character[data-motion='video'][data-loop-ready='true'] .fg-art:not(.fg-loop) {
+  visibility: hidden;
+}
+/* The clip carries its own sway and blink, so the CSS idle would double the motion. */
+.fg-character[data-motion='video'][data-loop-ready='true'][data-pose='idle'] .fg-body {
+  animation: none;
+}
 /* One status mark only: the heart she holds for a moment after a good exchange. It floats in the
    empty top corner of the trimmed art, clear of her head and of the reply bubble above. */
 .fg-emote {
@@ -76,6 +91,12 @@
 /* The popup's Animate switch can stop the decorative motion; she then holds the pose still. */
 .fg-character[data-animated='false'] .fg-body {
   animation: none !important;
+}
+.fg-character[data-animated='false'] .fg-loop {
+  visibility: hidden !important;
+}
+.fg-character[data-animated='false'] .fg-art:not(.fg-loop) {
+  visibility: visible !important;
 }
 .fg-character[data-paused='true'],
 .fg-character[data-paused='true'] * {
@@ -134,5 +155,11 @@
 @media (prefers-reduced-motion: reduce) {
   .fg-character .fg-body {
     animation: none !important;
+  }
+  .fg-character .fg-loop {
+    visibility: hidden !important;
+  }
+  .fg-character .fg-art:not(.fg-loop) {
+    visibility: visible !important;
   }
 }
