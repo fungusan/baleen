@@ -41,22 +41,30 @@ const modelOptionsHTML = PICKER_MODELS.map(
 ).join('');
 app.innerHTML = `<header class="top"><img id="portrait" class="portrait" src="icons/128.png" alt="" width="28" height="28"><div class="identity"><h1>Baleen</h1><p class="tagline">Reading companion, on every page.</p></div>${version ? `<span class="version">v${version}</span>` : ''}</header>
 <main id="view-main" class="view">
-<p class="sec" id="appearance-label">Appearance</p>
-<section class="card" aria-labelledby="appearance-label">
+<section class="card" aria-label="Settings">
+<button id="appearance-open" class="row nav-row" type="button" aria-controls="view-appearance"><span class="label">Appearance</span><span id="home-theme" class="nav-val">System</span><span class="chev" aria-hidden="true"></span></button>
+<button id="connection-open" class="row nav-row" type="button" aria-controls="view-connection"><span class="label">Connection</span><span id="home-model" class="nav-val">DeepSeek V4 Pro</span><span class="chev" aria-hidden="true"></span></button>
+<button id="memory-open" class="row nav-row" type="button" aria-controls="view-memory"><span class="label">Memory</span><span id="notes-count" class="nav-val"></span><span class="chev" aria-hidden="true"></span></button>
+</section>
+<button id="study-open" class="study-row" type="button" aria-controls="view-study"><span class="booktile" aria-hidden="true"><svg viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.6C10.5 5.1 8.6 4.4 6 4.4H3.6v13.1H6c2.6 0 4.5.7 6 2.2 1.5-1.5 3.4-2.2 6-2.2h2.4V4.4H18c-2.6 0-4.5.7-6 2.2Z"/><path d="M12 6.6v13.1"/></g></svg></span><span class="study-text"><strong>Study</strong><small id="study-hint">Page tools &amp; chats</small></span><span class="chev" aria-hidden="true"></span></button>
+</main>
+<main id="view-appearance" class="view" hidden>
+<div class="view-head"><button id="appearance-back" class="back" type="button"><span class="chev" aria-hidden="true"></span>Back</button><span class="view-title">Appearance</span></div>
+<section class="card">
 <div class="row"><span class="label" id="theme-label">Theme</span><div class="seg" id="theme" role="radiogroup" aria-labelledby="theme-label"><label><input type="radio" name="theme" value="system"><span>System</span></label><label><input type="radio" name="theme" value="light"><span>Light</span></label><label><input type="radio" name="theme" value="dark"><span>Dark</span></label></div></div>
 <div class="row"><div class="row-pair"><span class="label" id="visible-label">Show on pages</span><button id="visible" class="switch" type="button" role="switch" aria-checked="true" aria-labelledby="visible-label" title="${VISIBLE_HINT}"></button></div><div class="row-pair"><span class="label" id="animate-label">Animate</span><button id="animate" class="switch" type="button" role="switch" aria-checked="true" aria-labelledby="animate-label"></button></div></div>
 <div class="slider"><label class="label" for="scale">Size</label><output id="size-label" class="value" for="scale">100%</output><input id="scale" type="range" min="0.6" max="1.6" step="0.1" value="1"></div>
 <div class="row" id="outfit-row" hidden><span class="label" id="outfit-label">Outfit</span><div class="seg" id="outfit" role="radiogroup" aria-labelledby="outfit-label"></div></div>
 </section>
-<p class="sec" id="connection-label">Connection</p>
-<section class="card" aria-labelledby="connection-label">
+</main>
+<main id="view-connection" class="view" hidden>
+<div class="view-head"><button id="connection-back" class="back" type="button"><span class="chev" aria-hidden="true"></span>Back</button><span class="view-title">Connection</span></div>
+<section class="card">
 <div class="row"><span class="label" id="key-label">API key</span><button id="key-edit" class="chip-button" type="button" aria-labelledby="key-label" aria-expanded="false">Add</button></div>
 <form id="key-form" class="key-form" hidden><label class="sr-only" for="key-input">API key</label><div class="key-line"><input id="key-input" type="password" autocomplete="off" spellcheck="false" placeholder="sk-…"><button type="submit" class="primary">Save</button></div><div class="key-foot"><p class="hint" id="key-hint">Stored on this device. Sent only to the selected provider when you ask.</p><button type="button" id="key-test" class="text-button">Test</button><a id="key-link" class="text-button" href="https://platform.deepseek.com/api_keys" target="_blank" rel="noreferrer">Get a key</a><button type="button" id="key-cancel" class="text-button">Cancel</button><button type="button" id="key-remove" class="text-button" hidden>Remove</button></div></form>
-<div class="row"><span class="label" id="model-label">Model</span><div class="dropdown" id="model-dropdown"><button id="model-button" class="field" type="button" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="model-label"><span id="model-icon" class="model-glyph" aria-hidden="true"></span><span id="model-value">DeepSeek V4 Pro</span><span class="chev" aria-hidden="true"></span></button><div id="model-menu" class="model-menu" role="listbox" aria-labelledby="model-label" hidden>${modelOptionsHTML}</div></div></div>
-<button id="memory-open" class="row link-row" type="button" aria-controls="view-memory"><span class="label">Memory</span><span id="notes-count" class="count"></span><span class="chev" aria-hidden="true"></span></button>
+<div class="row"><span class="label" id="model-label">Model</span><div class="dropdown" id="model-dropdown"><button id="model-button" class="field" type="button" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="model-label"><span id="model-icon" class="model-glyph" aria-hidden="true"></span><span id="model-value">DeepSeek V4 Pro</span><span class="chev" aria-hidden="true"></span></button></div></div>
+<div id="model-menu" class="model-menu" role="listbox" aria-labelledby="model-label" hidden>${modelOptionsHTML}</div>
 </section>
-<p class="sec">Reading</p>
-<button id="study-open" class="study-row" type="button" aria-controls="view-study"><span class="booktile" aria-hidden="true"><svg viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.6C10.5 5.1 8.6 4.4 6 4.4H3.6v13.1H6c2.6 0 4.5.7 6 2.2 1.5-1.5 3.4-2.2 6-2.2h2.4V4.4H18c-2.6 0-4.5.7-6 2.2Z"/><path d="M12 6.6v13.1"/></g></svg></span><span class="study-text"><strong>Study</strong><small id="study-hint">Page tools &amp; chats</small></span><span class="chev" aria-hidden="true"></span></button>
 </main>
 <main id="view-memory" class="view" hidden>
 <div class="view-head"><button id="memory-back" class="back" type="button"><span class="chev" aria-hidden="true"></span>Back</button><span class="view-title">Memory</span><button id="note-add" class="chip-button memory-add" type="button" aria-expanded="false" aria-controls="note-form">Add</button></div>
@@ -92,14 +100,18 @@ async function main() {
     node.textContent = text;
     node.dataset.tone = tone;
   };
-  /** Study and Memory each open one level deep; every preference lives on the main one. */
+  /** The main level is an index; every destination opens one level deep with a Back row. */
   const views = {
     main: must<HTMLElement>('#view-main'),
+    appearance: must<HTMLElement>('#view-appearance'),
+    connection: must<HTMLElement>('#view-connection'),
     study: must<HTMLElement>('#view-study'),
     memory: must<HTMLElement>('#view-memory'),
   };
   type ViewName = keyof typeof views;
   let currentView: ViewName = 'main';
+  const appearanceOpen = must<HTMLButtonElement>('#appearance-open');
+  const connectionOpen = must<HTMLButtonElement>('#connection-open');
   const studyOpen = must<HTMLButtonElement>('#study-open');
   const memoryOpen = must<HTMLButtonElement>('#memory-open');
   function showView(view: ViewName) {
@@ -111,13 +123,29 @@ async function main() {
     // An old page error should not greet a fresh visit to Study.
     must('#study-status').textContent = STUDY_HINT;
   }
-  const returnFocus = { study: studyOpen, memory: memoryOpen };
+  const returnFocus = {
+    appearance: appearanceOpen,
+    connection: connectionOpen,
+    study: studyOpen,
+    memory: memoryOpen,
+  };
   function goBack() {
     if (currentView === 'main') return;
     const opener = returnFocus[currentView];
     showView('main');
     opener.focus();
   }
+  appearanceOpen.onclick = () => {
+    showView('appearance');
+    // Keyboard users land on the way back out of the level they just opened.
+    must<HTMLButtonElement>('#appearance-back').focus();
+  };
+  must<HTMLButtonElement>('#appearance-back').onclick = goBack;
+  connectionOpen.onclick = () => {
+    showView('connection');
+    must<HTMLButtonElement>('#connection-back').focus();
+  };
+  must<HTMLButtonElement>('#connection-back').onclick = goBack;
   studyOpen.onclick = () => {
     showView('study');
     // Keyboard users land on the way back out of the level they just opened.
@@ -205,10 +233,6 @@ async function main() {
     modelMenu.hidden = !open;
     modelButton.setAttribute('aria-expanded', String(open));
     if (!open) return;
-    modelMenu.classList.toggle(
-      'up',
-      modelButton.getBoundingClientRect().bottom + modelMenu.offsetHeight + 8 > innerHeight,
-    );
     const selected = modelChoices.find((choice) => choice.getAttribute('aria-selected') === 'true');
     const target = selected ?? modelChoices[0];
     target.focus({ preventScroll: true });
@@ -248,7 +272,8 @@ async function main() {
   };
   modelDropdown.addEventListener('focusout', (event) => {
     const next = (event as FocusEvent).relatedTarget;
-    if (!(next instanceof Node) || !modelDropdown.contains(next)) setModelOpen(false);
+    if (!(next instanceof Node) || (!modelDropdown.contains(next) && !modelMenu.contains(next)))
+      setModelOpen(false);
   });
   for (const choice of modelChoices) {
     choice.onclick = () => {
@@ -265,7 +290,8 @@ async function main() {
   }
   document.addEventListener('pointerdown', (event) => {
     const target = event.target as Node;
-    if (!modelMenu.hidden && !modelDropdown.contains(target)) setModelOpen(false);
+    if (!modelMenu.hidden && !modelDropdown.contains(target) && !modelMenu.contains(target))
+      setModelOpen(false);
   });
   function render(value: Settings) {
     settings = value;
@@ -282,6 +308,9 @@ async function main() {
     visible.setAttribute('aria-checked', String(!value.hidden));
     visible.title = value.hidden ? HIDDEN_HINT : VISIBLE_HINT;
     must('#animate').setAttribute('aria-checked', String(value.animate));
+    must('#home-theme').textContent =
+      value.theme === 'system' ? 'System' : value.theme === 'light' ? 'Light' : 'Dark';
+    must('#home-model').textContent = MODEL_SHORT[value.model];
     modelValue.textContent = MODEL_SHORT[value.model];
     must('#model-icon').innerHTML = modelIcon(value.model);
     for (const choice of modelChoices)
