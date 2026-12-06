@@ -12,6 +12,9 @@ const LEGACY_MODELS: Record<string, Model> = {
   'kimi-k3.1-pro-highspeed': 'kimi-k3.1-pro',
   'kimi-k3': 'kimi-k3.1-pro',
   'deepseek-v4-flash': 'deepseek-flash',
+  'qwen3.8-max': 'qwen4-max',
+  'glm-5.3': 'glm-5.4',
+  'minimax-m3': 'minimax-m4',
 };
 const model = (v: unknown): Model => {
   if (typeof v !== 'string') return DEFAULT_MODEL;
@@ -26,6 +29,14 @@ const outfits = (v: unknown, current: unknown): Partial<Record<Model, CharacterI
     const chosen = raw[id];
     if (typeof chosen === 'string' && (costumesFor(id) as readonly string[]).includes(chosen))
       kept[id] = chosen as CharacterId;
+  }
+  // A drawing stored under a retired id moves to the model that replaced it, so a swapped id
+  // never costs the reader their costume.
+  for (const [retired, target] of Object.entries(LEGACY_MODELS)) {
+    if (kept[target]) continue;
+    const chosen = raw[retired];
+    if (typeof chosen === 'string' && (costumesFor(target) as readonly string[]).includes(chosen))
+      kept[target] = chosen as CharacterId;
   }
   // K3's moonlit drawing moved with its retired id, so a reader last on K3 keeps that costume.
   if (current === 'kimi-k3') {

@@ -52,9 +52,9 @@ export const MODELS = [
   'deepseek-v4-pro',
   'deepseek-flash',
   'kimi-k3.1-pro',
-  'qwen3.8-max',
-  'glm-5.3',
-  'minimax-m3',
+  'qwen4-max',
+  'glm-5.4',
+  'minimax-m4',
 ] as const;
 export type Model = (typeof MODELS)[number];
 /**
@@ -65,51 +65,51 @@ export const PICKER_MODELS: readonly Model[] = [
   'deepseek-v4-pro',
   'deepseek-flash',
   'kimi-k3.1-pro',
-  'qwen3.8-max',
-  'glm-5.3',
-  'minimax-m3',
+  'qwen4-max',
+  'glm-5.4',
+  'minimax-m4',
 ];
 export const MODEL_PROVIDER: Record<Model, Provider> = {
   'deepseek-flash': 'deepseek',
   'deepseek-v4-pro': 'deepseek',
   'kimi-k3.1-pro': 'moonshot',
-  'qwen3.8-max': 'qwen',
-  'glm-5.3': 'glm',
-  'minimax-m3': 'minimax',
+  'qwen4-max': 'qwen',
+  'glm-5.4': 'glm',
+  'minimax-m4': 'minimax',
 };
 export const MODEL_LABELS: Record<Model, string> = {
   'deepseek-flash': 'DeepSeek Flash',
   'deepseek-v4-pro': 'DeepSeek V4 Pro',
   'kimi-k3.1-pro': 'Kimi K3.1 Pro',
-  'qwen3.8-max': 'Qwen3.8 Max',
-  'glm-5.3': 'GLM-5.3',
-  'minimax-m3': 'MiniMax M3',
+  'qwen4-max': 'Qwen4 Max',
+  'glm-5.4': 'GLM-5.4',
+  'minimax-m4': 'MiniMax M4',
 };
 export const MODEL_SHORT: Record<Model, string> = {
   'deepseek-flash': 'DeepSeek Flash',
   'deepseek-v4-pro': 'DeepSeek V4 Pro',
   'kimi-k3.1-pro': 'Kimi K3.1 Pro',
-  'qwen3.8-max': 'Qwen3.8 Max',
-  'glm-5.3': 'GLM-5.3',
-  'minimax-m3': 'MiniMax M3',
+  'qwen4-max': 'Qwen4 Max',
+  'glm-5.4': 'GLM-5.4',
+  'minimax-m4': 'MiniMax M4',
 };
 /** The tier hint shown beside a model in both pickers. */
 export const MODEL_META: Record<Model, string> = {
-  'deepseek-flash': 'Fast',
-  'deepseek-v4-pro': 'Stronger',
+  'deepseek-flash': 'Production',
+  'deepseek-v4-pro': 'Flagship',
   'kimi-k3.1-pro': 'Flagship',
-  'qwen3.8-max': 'Flagship',
-  'glm-5.3': 'Flagship',
-  'minimax-m3': 'Flagship',
+  'qwen4-max': 'Flagship',
+  'glm-5.4': 'Flagship',
+  'minimax-m4': 'Flagship',
 };
 /** Wire ids differ from the stored keys only where a provider is case-sensitive. */
 export const API_MODEL_ID: Record<Model, string> = {
   'deepseek-flash': 'deepseek-flash',
   'deepseek-v4-pro': 'deepseek-v4-pro',
   'kimi-k3.1-pro': 'kimi-k3.1-pro',
-  'qwen3.8-max': 'qwen3.8-max',
-  'glm-5.3': 'glm-5.3',
-  'minimax-m3': 'MiniMax-M3',
+  'qwen4-max': 'qwen4-max',
+  'glm-5.4': 'glm-5.4',
+  'minimax-m4': 'MiniMax-M4',
 };
 export const DEFAULT_MODEL: Model = 'deepseek-flash';
 export const providerForModel = (model: Model): Provider => MODEL_PROVIDER[model];

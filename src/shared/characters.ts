@@ -13,7 +13,7 @@ export interface Character {
 }
 // A model offers one or more drawings and the reader picks among them. Both DeepSeek models pair
 // their maid with a witch: the broom for Flash and the moon-staff gown for V4 Pro. Kimi K3.1 Pro
-// pairs the pumpkin cat with the moonlit flute dress; GLM-5.3 pairs the gothic Cat with the
+// pairs the pumpkin cat with the moonlit flute dress; GLM-5.4 pairs the gothic Cat with the
 // Ghost poncho; Qwen and MiniMax each have one drawing.
 export const CHARACTERS: readonly Character[] = [
   {
@@ -91,9 +91,9 @@ const COSTUMES: Record<Model, readonly CharacterId[]> = {
   'deepseek-v4-pro': ['baleen', 'baleen-pro-witch'],
   'deepseek-flash': ['baleen-flash', 'baleen-flash-witch'],
   'kimi-k3.1-pro': ['baleen-kimi-halloween', 'baleen-kimi'],
-  'qwen3.8-max': ['baleen-qwen'],
-  'glm-5.3': ['baleen-glm', 'baleen-glm-ghost'],
-  'minimax-m3': ['baleen-minimax'],
+  'qwen4-max': ['baleen-qwen'],
+  'glm-5.4': ['baleen-glm', 'baleen-glm-ghost'],
+  'minimax-m4': ['baleen-minimax'],
 };
 export const costumesFor = (model: Model): readonly CharacterId[] => COSTUMES[model];
 /** The chosen drawing for a model, falling back to its first when nothing valid was stored. */
@@ -110,7 +110,7 @@ export const characterById = (id: CharacterId): Character =>
  * Art lives at a stable path, so Chrome happily serves a cached copy after a rebuild. Tagging the
  * URL with the extension version and art revision makes every release fetch the current render.
  */
-const ART_REVISION = '41';
+const ART_REVISION = '43';
 const assetVersion = () => {
   try {
     const version =
@@ -129,6 +129,12 @@ const assetVersion = () => {
 /** The idle render for one outfit; she has no other drawings. */
 export const artURL = (id: CharacterId) => `characters/${id}/full.webp?v=${assetVersion()}`;
 /** Outfits that also ship a looped idle clip, played in place of the still. */
-const LOOPS: ReadonlySet<CharacterId> = new Set(['baleen', 'baleen-kimi', 'baleen-flash']);
+const LOOPS: ReadonlySet<CharacterId> = new Set([
+  'baleen',
+  'baleen-kimi',
+  'baleen-kimi-halloween',
+  'baleen-flash',
+  'baleen-qwen',
+]);
 export const loopURL = (id: CharacterId): string | null =>
   LOOPS.has(id) ? `characters/${id}/idle.webm?v=${assetVersion()}` : null;

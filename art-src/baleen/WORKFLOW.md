@@ -131,10 +131,10 @@ offers the rest under **Appearance › Outfit**:
 | `baleen-flash-witch` | DeepSeek Flash (Witch) | `raw/flash-witch-master.png` (supplied transparent broom render) | 576x1040, aspect 0.5538 |
 | `baleen-kimi` | Kimi K3.1 Pro (Moonlit) | `raw/kimi-moonlit-nobg.png` (Leonardo `remove-bg` of `kimi-moonlit-master.png`) | 556x1040, aspect 0.5346 |
 | `baleen-kimi-halloween` | Kimi K3.1 Pro (Pumpkin) | `raw/kimi-halloween-nobg.png` (Leonardo `remove-bg` of the flattened cat master) | 559x1040, aspect 0.5375 |
-| `baleen-qwen` | Qwen3.8 Max (Fan) | `raw/qwen-master.png` (supplied white-page drawing) | 540x1040, aspect 0.5192 |
-| `baleen-glm` | GLM-5.3 (Cat) | `raw/glm-nobg.png` (Leonardo `remove-bg` of `glm-master.png`) | 562x1040, aspect 0.5404 |
-| `baleen-glm-ghost` | GLM-5.3 (Ghost) | `raw/glm-ghost-master.png` (supplied transparent cut-out) | 582x1040, aspect 0.5596 |
-| `baleen-minimax` | MiniMax M3 (Reporter) | `raw/minimax-master.png` (supplied white-page drawing) | 558x1040, aspect 0.5365 |
+| `baleen-qwen` | Qwen4 Max (Fan) | `raw/qwen-master.png` (supplied white-page drawing) | 540x1040, aspect 0.5192 |
+| `baleen-glm` | GLM-5.4 (Cat) | `raw/glm-nobg.png` (Leonardo `remove-bg` of `glm-master.png`) | 562x1040, aspect 0.5404 |
+| `baleen-glm-ghost` | GLM-5.4 (Ghost) | `raw/glm-ghost-master.png` (supplied transparent cut-out) | 582x1040, aspect 0.5596 |
+| `baleen-minimax` | MiniMax M4 (Reporter) | `raw/minimax-master.png` (supplied white-page drawing) | 558x1040, aspect 0.5365 |
 
 ```sh
 # Leonardo's remover (remove.bg's engine): sync, one fixed price, ephemeral result.

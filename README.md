@@ -16,9 +16,9 @@ Ten drawings across six models.
 | DeepSeek V4 Pro (`deepseek-v4-pro`) | Maid, moon-staff Witch |
 | DeepSeek Flash (`deepseek-flash`) | notebook Maid, broom Witch |
 | Kimi K3.1 Pro (`kimi-k3.1-pro`) | Pumpkin cat, Moonlit flute |
-| GLM-5.3 (`glm-5.3`) | gothic Cat, Ghost poncho |
-| Qwen3.8 Max (`qwen3.8-max`) | Fan gown |
-| MiniMax M3 (`minimax-m3`) | Reporter |
+| GLM-5.4 (`glm-5.4`) | gothic Cat, Ghost poncho |
+| Qwen4 Max (`qwen4-max`) | Fan gown |
+| MiniMax M4 (`minimax-m4`) | Reporter |
 
 Models with two drawings switch under **Appearance › Outfit**. No outfit adds buttons to the page.
 
