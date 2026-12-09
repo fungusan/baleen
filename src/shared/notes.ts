@@ -118,7 +118,7 @@ export async function deleteNote(key: string): Promise<boolean> {
   });
 }
 
-export interface MergeReport {
+interface MergeReport {
   added: number;
   updated: number;
 }
@@ -147,7 +147,7 @@ export async function mergeNotes(entries: NoteEntry[]): Promise<MergeReport> {
   });
 }
 
-export interface NoteDraft {
+interface NoteDraft {
   key: string;
   value: string;
 }
@@ -156,7 +156,7 @@ export interface NoteDraft {
  * The hidden final line a reply may carry. It is split off before the reply reaches a chat, so the
  * marker can never render.
  */
-export interface TakenNote {
+interface TakenNote {
   text: string;
   note: NoteDraft | null;
 }

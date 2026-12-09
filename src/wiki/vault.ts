@@ -213,7 +213,7 @@ async function markdownFiles(folder: FileSystemDirectoryHandle): Promise<string[
   return names;
 }
 
-export interface PreviousRead {
+interface PreviousRead {
   state: PreviousState;
   /** Files that belong to the reader; the writer must leave them alone. */
   owned: Set<string>;
@@ -221,7 +221,7 @@ export interface PreviousRead {
   pages: IndexPage[];
 }
 
-export interface IndexPage {
+interface IndexPage {
   title: string;
   summary: string;
   aliases?: string[];
@@ -322,7 +322,7 @@ export async function readExistingPages(
   }
 }
 
-export interface WriteReport {
+interface WriteReport {
   folderPath: string;
   written: string[];
   skipped: string[];

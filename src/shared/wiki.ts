@@ -4,12 +4,12 @@
  * target or cite a passage that does not exist.
  */
 
-export interface WikiTurn {
+interface WikiTurn {
   role: 'user' | 'assistant';
   text: string;
 }
 
-export interface WikiChat {
+interface WikiChat {
   name: string;
   turns: WikiTurn[];
 }
@@ -22,7 +22,7 @@ export interface WikiContext {
   study: WikiChat[];
 }
 
-export interface NotePair {
+interface NotePair {
   key: string;
   value: string;
 }
@@ -138,7 +138,7 @@ export function pageFolderName(context: WikiContext): string {
   return cleanTitle(context.title) || 'Untitled page';
 }
 
-export function oneLine(value: string): string {
+function oneLine(value: string): string {
   return value.replace(/\s+/g, ' ').trim();
 }
 
@@ -624,7 +624,7 @@ function indexFile(
   return { role: 'index', dir: '', name: 'index', content: `${lines.join('\n')}\n` };
 }
 
-export interface SessionIndexSummary {
+interface SessionIndexSummary {
   title: string;
   date: string;
   sources: { title: string; url: string }[];

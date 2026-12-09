@@ -1,5 +1,5 @@
 // The shipped drawings. IDs are the art keys; a model offers one or more of them as costumes.
-export const CHARACTER_IDS = [
+const CHARACTER_IDS = [
   'baleen',
   'baleen-flash',
   'baleen-flash-witch',
@@ -69,7 +69,7 @@ export const PICKER_MODELS: readonly Model[] = [
   'glm-5.4',
   'minimax-m4',
 ];
-export const MODEL_PROVIDER: Record<Model, Provider> = {
+const MODEL_PROVIDER: Record<Model, Provider> = {
   'deepseek-flash': 'deepseek',
   'deepseek-v4-pro': 'deepseek',
   'kimi-k3.1-pro': 'moonshot',
