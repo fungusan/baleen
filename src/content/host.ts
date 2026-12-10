@@ -239,17 +239,22 @@ export function createHost(
   processBubble.append(processDots, processText);
   const talkForm = document.createElement('form');
   talkForm.className = 'say-form';
-  const talkInput = document.createElement('input');
-  talkInput.type = 'text';
+  const talkInput = document.createElement('textarea');
+  talkInput.rows = 1;
   talkInput.className = 'say-input';
   talkInput.placeholder = 'Message Baleen\u2026';
   talkInput.setAttribute('aria-label', 'Message Baleen');
+  talkInput.setAttribute('enterkeyhint', 'send');
   talkInput.autocomplete = 'off';
-  const talkHint = document.createElement('span');
-  talkHint.className = 'say-hint';
-  talkHint.textContent = '\u21B5';
-  talkHint.setAttribute('aria-hidden', 'true');
-  talkForm.append(talkInput, talkHint);
+  const talkSend = document.createElement('button');
+  talkSend.type = 'submit';
+  talkSend.className = 'say-send';
+  talkSend.title = 'Send \u00b7 Shift+Enter for a new line';
+  talkSend.setAttribute('aria-label', 'Send');
+  talkSend.disabled = true;
+  talkSend.innerHTML =
+    '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  talkForm.append(talkInput, talkSend);
   say.append(sayReply, talkForm);
   const highlightLayer = document.createElement('div');
   highlightLayer.className = 'ask-highlight';
@@ -516,6 +521,8 @@ export function createHost(
       else delete sayReply.dataset.kind;
       sayReply.disabled = false;
     }
+    fitTalkInput();
+    syncTalkSend();
     placeTalk();
   }
   /** The process bubble is its own speech bubble; it never doubles as a chat message. */
@@ -672,6 +679,8 @@ export function createHost(
     talkBusy = true;
     const token = ++talkToken;
     talkInput.value = '';
+    fitTalkInput();
+    syncTalkSend();
     talkMessages.push({ role: 'user', text: prompt });
     talkMode = 'reply';
     renderTalk();
@@ -718,6 +727,16 @@ export function createHost(
       }
     }
   }
+  const TALK_MAX_HEIGHT = 100;
+  /** The field is one line until the message needs more; past five lines it scrolls. */
+  function fitTalkInput() {
+    talkInput.style.height = 'auto';
+    talkInput.style.height = `${Math.min(talkInput.scrollHeight, TALK_MAX_HEIGHT)}px`;
+    talkInput.style.overflowY = talkInput.scrollHeight > TALK_MAX_HEIGHT ? 'auto' : 'hidden';
+  }
+  function syncTalkSend() {
+    talkSend.disabled = talkBusy || !talkInput.value.trim();
+  }
   sayReply.addEventListener('click', () => {
     if (talkBusy) return;
     stopSayHide();
@@ -730,12 +749,20 @@ export function createHost(
     event.preventDefault();
     void sendTalk();
   });
+  // Enter sends; Shift+Enter starts a new line, and an IME's Enter confirms its candidate.
+  talkInput.addEventListener('keydown', (event) => {
+    if (event.key !== 'Enter' || event.shiftKey || event.isComposing) return;
+    event.preventDefault();
+    void sendTalk();
+  });
   talkInput.addEventListener('focus', () => {
     if (!talkBusy && Date.now() >= toneUntil) look('listen');
   });
   talkInput.addEventListener('blur', settleLook);
   // Keying a message turns her attention on; it eases off a beat after the typing stops.
   talkInput.addEventListener('input', () => {
+    fitTalkInput();
+    syncTalkSend();
     if (talkBusy || Date.now() < toneUntil) return;
     look('listen', 2200);
   });
@@ -2508,6 +2535,7 @@ export function createHost(
     () => {
       hideAskChip();
       apply(current);
+      fitTalkInput();
     },
     { signal: abort.signal },
   );

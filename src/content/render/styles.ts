@@ -219,7 +219,6 @@ export const CHAT_CSS = `
   .model-option[aria-selected="true"] { background:var(--accent-soft); color:var(--ink); }
   .model-option[aria-selected="true"] .model-glyph { color:var(--accent); }
   .model-opt-name { flex:1; min-width:0; }
-  .model-opt-meta { font-size:9px; letter-spacing:.04em; color:var(--faint); }
   .usage { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:var(--faint); font:9px/1.5 var(--mono); text-align:right; }
   .copy { flex:none; padding:2px 5px; border-radius:5px; color:var(--muted); font:9.5px/1.5 var(--sans); transition:background .15s,color .15s; }
   .copy:hover { background:var(--sunken); color:var(--ink); }
@@ -314,7 +313,7 @@ export const COMPANION_CSS = `
     .say {
       position:absolute; bottom:calc(100% + 10px); left:50%;
       transform:translateX(calc(-50% + var(--say-shift, 0px)));
-      width:max-content; max-width:min(260px, calc(100vw - 20px));
+      width:max-content; max-width:min(292px, calc(100vw - 20px));
       pointer-events:auto; transition:opacity .2s ease;
     }
     .say[hidden] { display:none!important; }
@@ -405,17 +404,27 @@ export const COMPANION_CSS = `
       .process,.process-dot { animation:none; }
       .process-dot { opacity:1; }
     }
-    /* The bubble is the field. A quiet return mark at its edge steps aside once the reader types;
-       Enter sends, as before. */
-    .say-form { display:flex; align-items:center; gap:6px; width:min(232px, calc(100vw - 42px)); }
-    .say-input { flex:1 1 auto; width:0; min-width:0; height:22px; padding:0; border:0; background:transparent; color:var(--fg-ink); font:12px/1.4 var(--fg-sans); }
+    /* The bubble is the field. It grows with the message instead of clipping at one line: Enter
+       sends, Shift+Enter starts a new line, and past five lines it scrolls. */
+    .say[data-mode="ask"] { padding:6px 8px 6px 12px; border-radius:16px; }
+    .say-form { display:flex; align-items:flex-end; gap:6px; width:min(272px, calc(100vw - 40px)); }
+    .say-input {
+      flex:1 1 auto; width:0; min-width:0; min-height:20px; padding:3px 0; border:0;
+      background:transparent; color:var(--fg-ink);
+      font:13px/1.45 var(--fg-sans); resize:none; overflow-y:hidden;
+    }
     .say-input::placeholder { color:var(--fg-faint); }
     .say-input:focus-visible { outline:none; }
-    .say-hint {
-      flex:none; color:var(--fg-faint); font:10px/1 var(--fg-mono);
-      opacity:0; pointer-events:none; transition:opacity .12s;
+    .say-send {
+      flex:none; display:flex; align-items:center; justify-content:center;
+      width:26px; height:26px; padding:0; border-radius:999px;
+      background:transparent; color:var(--fg-faint);
+      transition:color .12s,background .12s,opacity .12s;
     }
-    .say-form:has(.say-input:placeholder-shown) .say-hint { opacity:1; }
+    .say-send svg { display:block; width:15px; height:15px; }
+    .say-send:disabled { opacity:.4; cursor:default; }
+    .say-send:not(:disabled) { color:var(--fg-ink); }
+    .say-send:not(:disabled):hover { color:var(--fg-accent-hover); background:var(--fg-accent-soft); }
     /* Bands sit in document coordinates, so the page scrolls them natively with the text. Fixed
        positioning repainted on scroll trailed the compositor by a frame and read as drift. */
     .ask-highlight { position:absolute; top:0; left:0; pointer-events:none; }
