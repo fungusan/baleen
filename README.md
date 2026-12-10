@@ -2,7 +2,7 @@
 
 ![Baleen — chat with the page you're reading](store/promo/readme-hero.png)
 
-A Manifest V3 Chromium extension (`2.2.0`): a whale companion on every HTTP(S) page who chats about
+A Manifest V3 Chromium extension (`2.2.1`): a whale companion on every HTTP(S) page who chats about
 what you highlight, summarizes the page, and compiles it into an Obsidian wiki — through your own
 DeepSeek, Kimi, or Qwen key. Top-level PDFs open in the bundled reader with the same selection chat.
 
@@ -165,6 +165,10 @@ trigger is sent.
 license included). Fontless PDFs fall back to system fonts, and colour management uses sRGB.
 
 ## Release notes
+
+**2.2.1** — Flash, GLM and MiniMax retire, leaving DeepSeek V4 Pro, Kimi K3.1 Pro and Qwen4 Max
+with their providers' own marks; the Witch gains a looping idle, and the message field grows with
+multi-line messages.
 
 **2.2.0** — Qwen, GLM and MiniMax move to their current models, with saved keys and outfits carried
 over; the Pumpkin and Fan outfits gain looping idle clips; the Study page groups its tools with the

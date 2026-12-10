@@ -1,6 +1,6 @@
 {
   "name": "baleen",
-  "version": "2.2.0",
+  "version": "2.2.1",
   "private": true,
   "type": "module",
   "description": "A whale companion who chats about what you highlight and summarizes pages. Local only.",
