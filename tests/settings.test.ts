@@ -10,8 +10,8 @@ const valid = (): Settings => ({
   hidden: true,
   animate: false,
   position: { x: 0.25, y: 0.5 },
-  model: 'glm-5.4',
-  outfits: { 'glm-5.4': 'baleen-glm-ghost', 'qwen4-max': 'baleen-qwen' },
+  model: 'deepseek-v4-pro',
+  outfits: { 'deepseek-v4-pro': 'baleen-pro-witch', 'kimi-k3.1-pro': 'baleen-kimi' },
 });
 
 describe('sanitizeSettings', () => {
@@ -24,7 +24,7 @@ describe('sanitizeSettings', () => {
       hidden: false,
       animate: true,
       position: null,
-      model: 'deepseek-flash',
+      model: 'deepseek-v4-pro',
       outfits: {},
     });
   });
@@ -47,21 +47,20 @@ describe('sanitizeSettings', () => {
     assert.equal(value.animate, true);
   });
 
-  test('retired model ids map to their successor and keep their outfit', () => {
+  test('every retired model id maps to a surviving model', () => {
     for (const [retired, live] of [
       ['kimi-k3', 'kimi-k3.1-pro'],
       ['kimi-k3.1-pro-highspeed', 'kimi-k3.1-pro'],
-      ['deepseek-v4-flash', 'deepseek-flash'],
+      ['deepseek-v4-flash', 'deepseek-v4-pro'],
+      ['deepseek-flash', 'deepseek-v4-pro'],
       ['qwen3.8-max', 'qwen4-max'],
-      ['glm-5.3', 'glm-5.4'],
-      ['minimax-m3', 'minimax-m4'],
+      ['glm-5.3', 'deepseek-v4-pro'],
+      ['glm-5.4', 'deepseek-v4-pro'],
+      ['minimax-m3', 'deepseek-v4-pro'],
+      ['minimax-m4', 'deepseek-v4-pro'],
     ]) {
       assert.equal(sanitizeSettings({ model: retired }).model, live);
     }
-    // A drawing stored under the retired id travels with it.
-    const moved = sanitizeSettings({ model: 'qwen3.8-max', outfits: { 'qwen3.8-max': 'baleen-qwen' } });
-    assert.equal(moved.model, 'qwen4-max');
-    assert.equal(moved.outfits['qwen4-max'], 'baleen-qwen');
   });
 
   test('K3 keeps its moonlit costume through the id swap', () => {
@@ -73,8 +72,8 @@ describe('sanitizeSettings', () => {
   });
 
   test('an unknown model falls back to the default', () => {
-    assert.equal(sanitizeSettings({ model: 'gpt-9' }).model, 'deepseek-flash');
-    assert.equal(sanitizeSettings({ model: 7 }).model, 'deepseek-flash');
+    assert.equal(sanitizeSettings({ model: 'gpt-9' }).model, 'deepseek-v4-pro');
+    assert.equal(sanitizeSettings({ model: 7 }).model, 'deepseek-v4-pro');
   });
 
   test('outfits the model does not offer are dropped, valid ones kept', () => {
@@ -92,12 +91,13 @@ describe('sanitizeSettings', () => {
     });
   });
 
-  test('a retired model with its own outfit name does not leak into the successor', () => {
-    // deepseek-v4-flash is not a stored model id, so its entry is dropped, not mapped.
+  test('a retired outfit the successor does not offer falls back, not leaks', () => {
+    // Flash's maid is not one of V4 Pro's drawings, so the entry is dropped.
     const value = sanitizeSettings({
       model: 'deepseek-flash',
-      outfits: { 'deepseek-v4-flash': 'baleen-flash-witch', 'deepseek-flash': 'baleen-flash' },
+      outfits: { 'deepseek-flash': 'baleen-flash', 'kimi-k3.1-pro': 'baleen-kimi-halloween' },
     });
-    assert.deepEqual(value.outfits, { 'deepseek-flash': 'baleen-flash' });
+    assert.equal(value.model, 'deepseek-v4-pro');
+    assert.deepEqual(value.outfits, { 'kimi-k3.1-pro': 'baleen-kimi-halloween' });
   });
 });

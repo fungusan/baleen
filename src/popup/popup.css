@@ -482,11 +482,6 @@ h1 {
   gap: 8px;
   min-width: 0;
 }
-.drop-meta {
-  flex: none;
-  font-size: 11px;
-  color: var(--faint);
-}
 
 /* Reading — the one row that leads somewhere. */
 .study-row {

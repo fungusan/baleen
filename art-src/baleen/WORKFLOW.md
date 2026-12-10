@@ -2,7 +2,7 @@
 
 This replaces ad-hoc prompting. It follows the method observed in ZipZipPipe's public work: one
 canonical full-body master per character, every variant derived from that single base, transparent
-master renders, and candidates generated as a batch and curated. He publishes no prompts, seeds or
+master renders, and candidates derived and curated one at a time. He publishes no prompts, seeds or
 retouch steps; the process below is a reconstruction from his Pixiv notes, the shipped files, and
 our own measured rolls.
 
@@ -15,15 +15,23 @@ Credit and license are not optional — see [Attribution](#attribution).
    variant → variant.
 2. **One full body per request.** A reference set holds exactly one complete figure. Extra complete
    figures compete for pose and composition; add crops and material swatches instead.
-3. **Batch, then curate.** `--quantity 3` or `4` in one POST, all from the same base. Pick one.
-   Keep every output and its `.json`. Do not serially retry the same attribute.
+3. **One image per call — never batch.** Never pass `--quantity` above 1: one approved roll, judged,
+   then a new approval for the next. A batch is 4× the cost for near-duplicates, buys no information,
+   and a retry never implies it. For a near-copy task (reproduce a supplied drawing, swap/clear its
+   background, key it), use the deterministic matte — no roll at all. Keep every output and its `.json`.
 4. **Transparent master.** Ask the model for transparency (`--transparency`) or a flat `#00FF00`
    plate, then key locally. Never bake a scene background in.
 5. **Pin the model in every quote.** The wrapper defaults to `gemini-image-2` ($0.2093); omitting
-   `--model` has billed 3.6× the quoted NB2 price. Quote exact model + size + quantity + cap, and
-   get approval per batch.
+   `--model` has billed 3.6× the quoted NB2 price. Quote exact model + size + quantity (always 1) +
+   cap, and get approval per call.
 6. **Post-fix before re-roll.** Colour, per-leg opacity and leg width are deterministic grades.
    Paying again for them drifts pose, props and palette.
+7. **API gate.** Run the Leonardo API only when the user literally says **"leonardo api"** — and
+   even then, do not fire on that message: restate the exact model, size, quality, quantity and
+   total dollar cost, then wait for a separate confirmation. Any other wording (credits, "70
+   credit", "use 2.6", "we can try again", the web UI, "gen by myself") means the user generates
+   and hands back the image; provide the prompt and prepared references only. `removebg` and any
+   status/balance probe are API calls under the same gate.
 
 ## Stages
 
@@ -56,18 +64,18 @@ node scripts/leonardo.mjs gemini \
   --prompt-file art-src/baleen/prompts/<name>.txt \
   --out art-src/baleen/raw/<name>-v1.jpg
 
-# Outfit/pose fidelity with transparency, four candidates in one billable POST.
+# Outfit/pose fidelity with transparency, one image.
 node scripts/leonardo.mjs gemini \
   --refs art-src/baleen/raw/master-idle-v2.png=HIGH \
   --model openai/gpt-image-2.5-flare --width 1344 --height 2016 \
-  --transparency --quantity 4 --plain-refs \
+  --transparency --plain-refs \
   --prompt-file art-src/baleen/prompts/<name>.txt \
   --out art-src/baleen/raw/<name>-v1.png
 ```
 
-Outputs are `<name>-v1.png`, `<name>-v1-2.png`, … and one `<name>-v1.json` recording the model,
-size, per-image cost, quantity, transparency, all URLs, seed and reference ids. Never delete or
-overwrite a `.json`; never overwrite a render — increment the version.
+The output is `<name>-v1.png` with one `<name>-v1.json` recording the model, size, per-image cost,
+quantity, transparency, URLs, seed and reference ids. Never delete or overwrite a `.json`; never
+overwrite a render — increment the version.
 
 If a model rejects `--transparency`, drop the flag and render on flat `#00FF00` instead; keying is
 free.
@@ -102,8 +110,8 @@ matter how good the face is.
 
 ### 4. Curate
 
-Show candidates side by side at 100% (face, hands, tail, hem, feet). Pick one; record why the
-others failed in the batch note. A rejected render is not a base.
+Judge the single render at 100% (face, hands, tail, hem, feet) against the approved base. Record why
+it passes or fails. A rejected render is not a base, and the next roll needs fresh approval.
 
 ### 5. Post-fix
 
@@ -120,7 +128,7 @@ After any grade, re-run `art_qa.py` for the same-outfit gate and confirm the int
 
 ### 6. Export and ship
 
-Six supplied masters ship. A model's first drawing is its default, and a model with more than one
+Five drawings ship. A model's first drawing is its default, and a model with more than one
 offers the rest under **Appearance › Outfit**:
 
 | Art id | Shown for | Source | Export |
@@ -135,6 +143,11 @@ offers the rest under **Appearance › Outfit**:
 | `baleen-glm` | GLM-5.4 (Cat) | `raw/glm-nobg.png` (Leonardo `remove-bg` of `glm-master.png`) | 562x1040, aspect 0.5404 |
 | `baleen-glm-ghost` | GLM-5.4 (Ghost) | `raw/glm-ghost-master.png` (supplied transparent cut-out) | 582x1040, aspect 0.5596 |
 | `baleen-minimax` | MiniMax M4 (Reporter) | `raw/minimax-master.png` (supplied white-page drawing) | 558x1040, aspect 0.5365 |
+
+The Flash, broom-witch, Cat + Ghost (GLM) and Reporter (MiniMax) rows are **retired**: those models
+were dropped on 2026-12-09, and their webp/clip files were removed from `public/characters/`. The
+masters stay in `raw/` and can be re-shipped for a new model with a trim, a `CHARACTERS` +
+`COSTUMES` entry and an `ART_REVISION` bump — no new spend.
 
 ```sh
 # Leonardo's remover (remove.bg's engine): sync, one fixed price, ephemeral result.
@@ -202,7 +215,7 @@ ship.
 
 | Model | Size | Price | Use | Known limits |
 | --- | --- | --- | --- | --- |
-| `nano-banana-2` | 1536x2752 | $0.0583 | design probes, cheap batches | opaque stockings, tail defects, less detail |
+| `nano-banana-2` | 1536x2752 | $0.0583 | design probes, cheap single rolls | opaque stockings, tail defects, less detail |
 | `gemini-image-2` | 1696x2528 | $0.2093 | best text-only sheer stockings | proportions not guaranteed |
 | `openai/gpt-image-2.5-flare` | 1344x2016 | $0.1988 | outfit fidelity, pose change | ignores numeric proportions, glossy stocking film, tail can detach |
 | `openai/gpt-image-2.5-sunburst` | 1344x2016 | $0.1988 | same as flare | head detail ×0.74 vs master on the last test |
@@ -210,8 +223,8 @@ ship.
 | `remove-bg` | source size | $0.1047 | production matte for supplied page masters | sync + ephemeral; save the result immediately |
 
 Prices are per image, from this account's records; check the live catalog before quoting. A raw GPT
-call defaults to `quantity: 4`; the wrapper always sends `quantity: 1` unless `--quantity` is given,
-so a naive request can no longer bill four images.
+call defaults to `quantity: 4`; the wrapper always sends `quantity: 1` unless `--quantity` is given.
+**Never pass `--quantity`.** One image per approved call, always.
 
 What text reliably controls: outfit description, pose when only one full body is in the set,
 expression, small props. What it does not: structural placement (tail root), proportions and limb
@@ -226,9 +239,10 @@ The character is derivative fan art:
 - The moonlit flute and pumpkin cat Kimi costumes and both witch drawings are also ZipZipPipe
   renders. Kimi is a Moonshot AI character: non-commercial fan art only, with no affiliation or
   endorsement implied.
-- The Fan (Qwen), Cat and Ghost (GLM), and Reporter (MiniMax) drawings were supplied for this build
-  and are ZipZipPipe drawings too. Treat them as non-commercial fan art of those providers' brands,
-  with no affiliation or endorsement implied.
+- The Fan (Qwen) drawing ships as Qwen4 Max; the Cat and Ghost (GLM) and Reporter (MiniMax) drawings
+  were supplied for a former build and are now retired sources. All are ZipZipPipe drawings. Treat
+  them as non-commercial fan art of those providers' brands, with no affiliation or endorsement
+  implied.
 - The unused wisteria-swing source (`raw/swing-master.png`) is by **阮米糕**, who publishes on Pixiv
   and X under that name. The artist's terms: credit the source when reposting, no commercial use
   (转载请标明出处，禁止商用). It is kept as source only and no build ships it.

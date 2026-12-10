@@ -16,9 +16,9 @@ export function typeAhead<T extends HTMLElement>(
     at = now;
     if (query.length > 1 && /^(.)\1*$/.test(query)) query = event.key.toLowerCase();
     const names = items.map((item) => label(item).toLowerCase());
-    // Names repeat their provider ("DeepSeek V4 Pro", "DeepSeek Flash"), so a letter may
-    // start any word, not only the name. A letter that cannot extend the buffer starts a
-    // new one, so fast jumps between initials still work.
+    // Model names are multi-word, so a letter may start any word, not only the name. A letter
+    // that cannot extend the buffer starts a new one, so fast jumps between initials still
+    // work.
     const matches = (name: string, needle: string) =>
       name.startsWith(needle) || name.split(/[\s_-]+/).some((word) => word.startsWith(needle));
     const needles = query.length > 1 ? [query, event.key.toLowerCase()] : [query];

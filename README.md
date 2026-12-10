@@ -4,21 +4,17 @@
 
 A Manifest V3 Chromium extension (`2.2.0`): a whale companion on every HTTP(S) page who chats about
 what you highlight, summarizes the page, and compiles it into an Obsidian wiki — through your own
-DeepSeek, Kimi, Qwen, GLM, or MiniMax key. Top-level PDFs open in the bundled reader with the same
-selection chat.
+DeepSeek, Kimi, or Qwen key. Top-level PDFs open in the bundled reader with the same selection chat.
 
 ## Companion
 
-Ten drawings across six models.
+Five drawings across three models.
 
 | Model | Drawings |
 | --- | --- |
 | DeepSeek V4 Pro (`deepseek-v4-pro`) | Maid, moon-staff Witch |
-| DeepSeek Flash (`deepseek-flash`) | notebook Maid, broom Witch |
 | Kimi K3.1 Pro (`kimi-k3.1-pro`) | Pumpkin cat, Moonlit flute |
-| GLM-5.4 (`glm-5.4`) | gothic Cat, Ghost poncho |
-| Qwen4 Max (`qwen4-max`) | Fan gown |
-| MiniMax M4 (`minimax-m4`) | Reporter |
+| Qwen4 Max (`qwen4-max`) | Fan |
 
 Models with two drawings switch under **Appearance › Outfit**. No outfit adds buttons to the page.
 
@@ -147,8 +143,8 @@ chats, newest first, up to about 3,000 characters.
 move the list as JSON. The vault file is a copy: editing it does not change what she remembers.
 
 Each API key sits in the same local storage and is sent only to its provider —
-`https://api.deepseek.com`, `https://api.moonshot.ai`, `https://dashscope-intl.aliyuncs.com`,
-`https://api.z.ai`, or `https://api.minimax.io` — when you ask.
+`https://api.deepseek.com`, `https://api.moonshot.ai`, or `https://dashscope-intl.aliyuncs.com` —
+when you ask.
 
 ## PDF reader
 
@@ -194,7 +190,7 @@ Load the generated `dist/` folder from `chrome://extensions` with **Developer mo
 ## Source
 
 - `src/manifest.ts` — MV3 manifest: content script, storage, scripting, webRequest, site access,
-  the five provider hosts, CSP.
+  the three provider hosts, CSP.
 - `src/viewer/` — bundled pdf.js reader.
 - `src/popup/` — Appearance, Connection, Study, and the Memory page.
 - `src/memory/` — the window that writes memory into the vault.
@@ -220,10 +216,11 @@ The character renders are derivative fan art, not original work for this project
 
 - Character: DeepSeek 娘化 ("AI娘化") by [ZipZipPipe](https://www.pixiv.net/en/artworks/148186519)
   (Pixiv, 2026-08-09). Credit the author; no commercial use.
-- All ten drawings are ZipZipPipe renders: the maid, the moon-staff and broom witches, the moonlit
-  and pumpkin Kimi costumes, and the Qwen, GLM, and MiniMax sheets.
-- Kimi (Moonshot AI), Qwen (Alibaba), GLM (Zhipu, Z.AI), and MiniMax are company characters. They
-  are used as non-commercial fan art and imply no affiliation or endorsement.
+- All five shipped drawings are ZipZipPipe renders: the maid, the moon-staff witch, the moonlit and
+  pumpkin Kimi costumes, and the Fan gown. The Flash, broom-witch, Cat, Ghost, and Reporter sheets
+  stay in `art-src/baleen/raw/` only.
+- Kimi (Moonshot AI) and Qwen (Alibaba Cloud) are company characters. They are used as
+  non-commercial fan art and imply no affiliation or endorsement.
 - Original design: the whale-girl OC 溟月 by [上善](https://www.pixiv.net/en/users/62155430),
   reused under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
 - Kept source, not bundled: the wisteria-swing drawing by 阮米糕 stays in `art-src/baleen/raw/`.
@@ -231,9 +228,9 @@ The character renders are derivative fan art, not original work for this project
   on any redistribution of the art.
 
 Backgrounds were removed per drawing: the maid's flat-white band and hair-loop pockets, and the
-off-white pages of Flash, moonlit, pumpkin, Fan, and Reporter, keeping the shaded white of aprons,
-notebooks, ruffles, gowns, coats, and socks. The GLM Cat used Leonardo's background remover because
-its ground shadow survived the local key.
+off-white pages of moonlit and pumpkin, keeping the shaded white of aprons, ruffles, and socks. The
+retired GLM Cat in `art-src` used Leonardo's background remover because its ground shadow survived
+the local key.
 
 The broom witch and Ghost poncho arrived transparent and were trimmed directly. Every render is
 trimmed and normalised to one solid-alpha height.

@@ -24,12 +24,9 @@ const RAW_TTL = 15_000;
 const rawBypass = new Map<string, number>();
 const TIMEOUTS: Record<Model, number> = {
   // The empty-answer path may retry once without thinking, so leave room for two calls.
-  'deepseek-flash': 150_000,
   'deepseek-v4-pro': 180_000,
   'kimi-k3.1-pro': 180_000,
   'qwen4-max': 180_000,
-  'glm-5.4': 180_000,
-  'minimax-m4': 180_000,
 };
 const object = (value: unknown): Record<string, unknown> =>
   value && typeof value === 'object' && !Array.isArray(value)
@@ -156,7 +153,7 @@ async function checkKey(raw: unknown): Promise<void> {
     throw new Error('Choose a provider first.');
   // The form can test an unsaved key; then nothing is stored until the reader saves it.
   const typed =
-    typeof message.key === 'string' ? normalizeApiKey(message.key, provider as Provider) : null;
+    typeof message.key === 'string' ? normalizeApiKey(message.key) : null;
   const key = typed ?? (await readApiKey(provider as Provider));
   if (!key) throw new Error(`Add your ${PROVIDER_LABELS[provider as Provider]} API key first.`);
   const controller = new AbortController();

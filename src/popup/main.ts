@@ -6,8 +6,7 @@ import { memoryDownload, parseMemoryJson } from '../shared/memoryJson';
 import { canWrite, loadVault, saveMemoryToVault } from '../wiki/vault';
 import { characterById, costumeFor, costumesFor } from '../shared/characters';
 import {
-  MODEL_META,
-  MODEL_SHORT,
+  MODEL_LABELS,
   PICKER_MODELS,
   PROVIDER_HOSTS,
   PROVIDER_KEY_URLS,
@@ -37,7 +36,7 @@ const VISIBLE_HINT = 'Shown on every page. Drag her to move.';
 const STUDY_HINT = 'Opens in a chat beside her, with no highlight.';
 const modelOptionsHTML = PICKER_MODELS.map(
   (id) =>
-    `<button type="button" role="option" class="drop-option" data-model="${id}" aria-selected="false"><span class="drop-name"><span class="model-glyph" aria-hidden="true">${modelIcon(id)}</span><span>${MODEL_SHORT[id]}</span></span><span class="drop-meta">${MODEL_META[id]}</span></button>`,
+    `<button type="button" role="option" class="drop-option" data-model="${id}" aria-selected="false"><span class="drop-name"><span class="model-glyph" aria-hidden="true">${modelIcon(id)}</span><span>${MODEL_LABELS[id]}</span></span></button>`,
 ).join('');
 app.innerHTML = `<header class="top"><img id="portrait" class="portrait" src="icons/128.png" alt="" width="28" height="28"><div class="identity"><h1>Baleen</h1><p class="tagline">Reading companion, on every page.</p></div>${version ? `<span class="version">v${version}</span>` : ''}</header>
 <main id="view-main" class="view">
@@ -311,8 +310,8 @@ async function main() {
     must('#animate').setAttribute('aria-checked', String(value.animate));
     must('#home-theme').textContent =
       value.theme === 'system' ? 'System' : value.theme === 'light' ? 'Light' : 'Dark';
-    must('#home-model').textContent = MODEL_SHORT[value.model];
-    modelValue.textContent = MODEL_SHORT[value.model];
+    must('#home-model').textContent = MODEL_LABELS[value.model];
+    modelValue.textContent = MODEL_LABELS[value.model];
     must('#model-icon').innerHTML = modelIcon(value.model);
     for (const choice of modelChoices)
       choice.setAttribute('aria-selected', String(choice.dataset.model === value.model));
@@ -844,10 +843,10 @@ async function main() {
     keyFieldLabel.textContent = label;
     keyEdit.textContent = apiKey ? 'Replace' : 'Add';
     keyRemove.hidden = !apiKey;
-    keyInput.placeholder = keyPlaceholder(forProvider);
+    keyInput.placeholder = keyPlaceholder();
     const host = PROVIDER_HOSTS[forProvider];
     keyHint.textContent = apiKey
-      ? `Saved ${keyPreview(forProvider, apiKey)}. Sent only to ${host} when you ask.`
+      ? `Saved ${keyPreview(apiKey)}. Sent only to ${host} when you ask.`
       : `Stored on this device. Sent only to ${host} when you ask.`;
     keyLink.href = PROVIDER_KEY_URLS[forProvider];
     keyLink.title = `Open ${PROVIDER_LABELS[forProvider]} to create a key`;
@@ -863,7 +862,7 @@ async function main() {
   keyTest.onclick = () => {
     const forProvider = provider();
     const typedText = keyInput.value.trim();
-    const typed = typedText ? normalizeApiKey(typedText, forProvider) : '';
+    const typed = typedText ? normalizeApiKey(typedText) : '';
     if (typedText && !typed) {
       keyHint.textContent = `That does not look like a ${PROVIDER_LABELS[forProvider]} API key.`;
       return;
@@ -903,7 +902,7 @@ async function main() {
   keyForm.onsubmit = (event) => {
     event.preventDefault();
     const forProvider = provider();
-    const key = normalizeApiKey(keyInput.value, forProvider);
+    const key = normalizeApiKey(keyInput.value);
     if (!key) {
       status(`That does not look like a ${PROVIDER_LABELS[forProvider]} API key.`, 'error');
       return;

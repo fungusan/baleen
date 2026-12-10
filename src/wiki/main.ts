@@ -2,7 +2,7 @@ import './wiki.css';
 import { renderMarkdown } from '../content/render/markdown';
 import { readNotes, type NoteEntry } from '../shared/notes';
 import { readSettings, watchSettings } from '../shared/settings';
-import { MODEL_SHORT, type AskResult } from '../shared/types';
+import { MODEL_LABELS, type AskResult } from '../shared/types';
 import {
   buildWikiRequest,
   pageFolderName,
@@ -186,7 +186,7 @@ async function paintTheme() {
   const root = document.documentElement;
   if (settings.theme === 'system') delete root.dataset.theme;
   else root.dataset.theme = settings.theme;
-  modelChip.textContent = MODEL_SHORT[settings.model];
+  modelChip.textContent = MODEL_LABELS[settings.model];
 }
 
 async function digest(value: WikiContext): Promise<string> {

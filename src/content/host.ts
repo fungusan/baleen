@@ -24,8 +24,6 @@ import { characterById, costumeFor } from '../shared/characters';
 import {
   MODELS,
   MODEL_LABELS,
-  MODEL_META,
-  MODEL_SHORT,
   PICKER_MODELS,
   PROVIDER_LABELS,
   providerForModel,
@@ -350,7 +348,7 @@ export function createHost(
       option.setAttribute('role', 'option');
       option.setAttribute('aria-selected', 'false');
       option.dataset.model = id;
-      option.innerHTML = `${modelIcon(id)}<span class="model-opt-name">${MODEL_SHORT[id]}</span><span class="model-opt-meta">${MODEL_META[id]}</span>`;
+      option.innerHTML = `${modelIcon(id)}<span class="model-opt-name">${MODEL_LABELS[id]}</span>`;
       option.onclick = () => {
         closeMenu(true);
         chooseModel(id);
@@ -442,7 +440,7 @@ export function createHost(
       element: picker,
       buttons: [trigger, ...options],
       sync() {
-        triggerName.textContent = MODEL_SHORT[modelChoice];
+        triggerName.textContent = MODEL_LABELS[modelChoice];
         triggerIcon.innerHTML = modelIcon(modelChoice);
         trigger.title = MODEL_LABELS[modelChoice];
         for (const option of options)

@@ -1,15 +1,10 @@
 // The shipped drawings. IDs are the art keys; a model offers one or more of them as costumes.
 const CHARACTER_IDS = [
   'baleen',
-  'baleen-flash',
-  'baleen-flash-witch',
   'baleen-pro-witch',
   'baleen-kimi',
   'baleen-kimi-halloween',
   'baleen-qwen',
-  'baleen-glm',
-  'baleen-glm-ghost',
-  'baleen-minimax',
 ] as const;
 export type CharacterId = (typeof CHARACTER_IDS)[number];
 // Decorative motions she can play; every one uses the same idle drawing.
@@ -22,96 +17,44 @@ export interface Position {
 // System follows the device; the other two pin a scheme regardless of it.
 export const THEMES = ['system', 'light', 'dark'] as const;
 export type Theme = (typeof THEMES)[number];
-export const PROVIDERS = ['deepseek', 'moonshot', 'qwen', 'glm', 'minimax'] as const;
+export const PROVIDERS = ['deepseek', 'moonshot', 'qwen'] as const;
 export type Provider = (typeof PROVIDERS)[number];
 export const PROVIDER_LABELS: Record<Provider, string> = {
   deepseek: 'DeepSeek',
   moonshot: 'Kimi',
   qwen: 'Qwen',
-  glm: 'GLM',
-  minimax: 'MiniMax',
 };
 /** Where a provider's requests go; the only hosts the key is ever sent to. */
 export const PROVIDER_HOSTS: Record<Provider, string> = {
   deepseek: 'api.deepseek.com',
   moonshot: 'api.moonshot.ai',
   qwen: 'dashscope-intl.aliyuncs.com',
-  glm: 'api.z.ai',
-  minimax: 'api.minimax.io',
 };
 /** Where each provider issues keys; the popup's Get a key link opens this. */
 export const PROVIDER_KEY_URLS: Record<Provider, string> = {
   deepseek: 'https://platform.deepseek.com/api_keys',
   moonshot: 'https://platform.moonshot.ai/console/api-keys',
   qwen: 'https://modelstudio.console.alibabacloud.com/',
-  glm: 'https://z.ai/manage-apikey/apikey-list',
-  minimax: 'https://platform.minimax.io/user-center/basic-information/interface-key',
 };
 // The chat models exposed in the UI, keyed by the provider that serves them.
-export const MODELS = [
-  'deepseek-v4-pro',
-  'deepseek-flash',
-  'kimi-k3.1-pro',
-  'qwen4-max',
-  'glm-5.4',
-  'minimax-m4',
-] as const;
+export const MODELS = ['deepseek-v4-pro', 'kimi-k3.1-pro', 'qwen4-max'] as const;
 export type Model = (typeof MODELS)[number];
 /**
  * The models with their own drawing, in menu order. Every wired model is here; a model whose art
  * has not shipped yet must be left out so both pickers stay honest.
  */
-export const PICKER_MODELS: readonly Model[] = [
-  'deepseek-v4-pro',
-  'deepseek-flash',
-  'kimi-k3.1-pro',
-  'qwen4-max',
-  'glm-5.4',
-  'minimax-m4',
-];
+export const PICKER_MODELS: readonly Model[] = ['deepseek-v4-pro', 'kimi-k3.1-pro', 'qwen4-max'];
 const MODEL_PROVIDER: Record<Model, Provider> = {
-  'deepseek-flash': 'deepseek',
   'deepseek-v4-pro': 'deepseek',
   'kimi-k3.1-pro': 'moonshot',
   'qwen4-max': 'qwen',
-  'glm-5.4': 'glm',
-  'minimax-m4': 'minimax',
 };
 export const MODEL_LABELS: Record<Model, string> = {
-  'deepseek-flash': 'DeepSeek Flash',
   'deepseek-v4-pro': 'DeepSeek V4 Pro',
   'kimi-k3.1-pro': 'Kimi K3.1 Pro',
   'qwen4-max': 'Qwen4 Max',
-  'glm-5.4': 'GLM-5.4',
-  'minimax-m4': 'MiniMax M4',
 };
-export const MODEL_SHORT: Record<Model, string> = {
-  'deepseek-flash': 'DeepSeek Flash',
-  'deepseek-v4-pro': 'DeepSeek V4 Pro',
-  'kimi-k3.1-pro': 'Kimi K3.1 Pro',
-  'qwen4-max': 'Qwen4 Max',
-  'glm-5.4': 'GLM-5.4',
-  'minimax-m4': 'MiniMax M4',
-};
-/** The tier hint shown beside a model in both pickers. */
-export const MODEL_META: Record<Model, string> = {
-  'deepseek-flash': 'Production',
-  'deepseek-v4-pro': 'Flagship',
-  'kimi-k3.1-pro': 'Flagship',
-  'qwen4-max': 'Flagship',
-  'glm-5.4': 'Flagship',
-  'minimax-m4': 'Flagship',
-};
-/** Wire ids differ from the stored keys only where a provider is case-sensitive. */
-export const API_MODEL_ID: Record<Model, string> = {
-  'deepseek-flash': 'deepseek-flash',
-  'deepseek-v4-pro': 'deepseek-v4-pro',
-  'kimi-k3.1-pro': 'kimi-k3.1-pro',
-  'qwen4-max': 'qwen4-max',
-  'glm-5.4': 'glm-5.4',
-  'minimax-m4': 'MiniMax-M4',
-};
-export const DEFAULT_MODEL: Model = 'deepseek-flash';
+export const DEFAULT_MODEL: Model = 'deepseek-v4-pro';
 export const providerForModel = (model: Model): Provider => MODEL_PROVIDER[model];
 export interface Settings {
   version: 9;
@@ -141,7 +84,7 @@ export interface AskRequest {
   title: string;
   /** The typed message, for `chat` and `talk`. */
   prompt?: string;
-  /** Alt text and captions of images in the selected section; both providers receive text only. */
+  /** Alt text and captions of images in the selected section; providers receive text only. */
   images?: string[];
   /** Earlier questions and answers in this inline chat. */
   history?: ChatTurn[];

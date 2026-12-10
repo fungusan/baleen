@@ -6,15 +6,18 @@ const record = (v: unknown): Record<string, unknown> =>
   v && typeof v === 'object' && !Array.isArray(v) ? (v as Record<string, unknown>) : {};
 const bool = (v: unknown, fallback: boolean) => (typeof v === 'boolean' ? v : fallback);
 const finite = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v);
-// A retired model id still stored on an install maps to its surviving sibling instead of
+// A retired model id still stored on an install maps to its surviving successor instead of
 // quietly dropping the reader back to the default model.
 const LEGACY_MODELS: Record<string, Model> = {
   'kimi-k3.1-pro-highspeed': 'kimi-k3.1-pro',
   'kimi-k3': 'kimi-k3.1-pro',
-  'deepseek-v4-flash': 'deepseek-flash',
+  'deepseek-v4-flash': 'deepseek-v4-pro',
+  'deepseek-flash': 'deepseek-v4-pro',
   'qwen3.8-max': 'qwen4-max',
-  'glm-5.3': 'glm-5.4',
-  'minimax-m3': 'minimax-m4',
+  'glm-5.3': 'deepseek-v4-pro',
+  'glm-5.4': 'deepseek-v4-pro',
+  'minimax-m3': 'deepseek-v4-pro',
+  'minimax-m4': 'deepseek-v4-pro',
 };
 const model = (v: unknown): Model => {
   if (typeof v !== 'string') return DEFAULT_MODEL;

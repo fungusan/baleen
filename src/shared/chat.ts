@@ -1,14 +1,12 @@
 import { BALEEN_HELP, asksAboutBaleen } from './help';
 import { WIKI_SYSTEM } from './wiki';
-import { API_MODEL_ID, DEFAULT_MODEL, MODELS, PROVIDER_LABELS, providerForModel } from './types';
+import { DEFAULT_MODEL, MODELS, PROVIDER_LABELS, providerForModel } from './types';
 import type { AskAction, AskRequest, AskResult, Provider } from './types';
 
 const ENDPOINTS: Record<Provider, string> = {
   deepseek: 'https://api.deepseek.com/chat/completions',
   moonshot: 'https://api.moonshot.ai/v1/chat/completions',
   qwen: 'https://dashscope-intl.aliyuncs.com/compatible-mode/v1/chat/completions',
-  glm: 'https://api.z.ai/api/paas/v4/chat/completions',
-  minimax: 'https://api.minimax.io/v1/chat/completions',
 };
 const MAX_TOKENS: Record<AskAction, number> = {
   // Thinking models may spend this ceiling on the chain before writing the visible answer, so a
@@ -66,8 +64,8 @@ const SYSTEM: Record<AskAction, string> = {
 };
 /**
  * Her voice follows the provider behind the selected model: DeepSeek is bright and youthful, Kimi is
- * cool and quietly caring, Qwen is warm and curious, GLM is precise and dry, MiniMax is steady and
- * direct. All stay professional, so personality colours delivery, not substance.
+ * cool and quietly caring, Qwen is warm and curious. All stay professional, so personality colours
+ * delivery, not substance.
  */
 const PERSONA: Record<Provider, string> = {
   deepseek:
@@ -76,10 +74,6 @@ const PERSONA: Record<Provider, string> = {
     ' Voice and manner: cool and composed, understated rather than bubbly, with a quietly caring warmth underneath. Stay professional: accurate, clear, and respectful, never gushy and never cold.',
   qwen:
     ' Voice and manner: warm and curious, lightly playful, and glad to follow an interesting thread. Stay professional: accurate, clear, and respectful, never distractingly chatty.',
-  glm:
-    ' Voice and manner: precise and measured, with a dry wit and an analytical calm. Stay professional: accurate, clear, and respectful, never condescending.',
-  minimax:
-    ' Voice and manner: steady, direct, and quietly encouraging, with a practical edge. Stay professional: accurate, clear, and respectful, never blunt to the point of coldness.',
 };
 interface Message {
   role: 'system' | 'user' | 'assistant';
@@ -238,9 +232,9 @@ function finishOf(body: ApiBody | null): string {
   return typeof value === 'string' ? value : '';
 }
 /**
- * One request body per provider: the thinking switch, the token field, and the model id all vary.
- * Qwen uses `enable_thinking`; GLM and MiniMax use a `thinking` object; Kimi keeps
- * `reasoning_effort`. Every reasoning provider gets the larger completion budget.
+ * One request body per provider: the thinking switch and the token field both vary. Kimi keeps
+ * `reasoning_effort`; DeepSeek takes a `thinking` switch and reports stream usage only on request.
+ * Every model here reasons, so each gets the larger completion budget.
  */
 function payloadFor(
   request: AskRequest,
@@ -249,7 +243,7 @@ function payloadFor(
   stream = false,
 ): Record<string, unknown> {
   const messages = messagesFor(request);
-  const model = API_MODEL_ID[request.model ?? DEFAULT_MODEL];
+  const model = request.model ?? DEFAULT_MODEL;
   const budget = REASONING_TOKEN_BUDGET[request.action];
   if (provider === 'moonshot')
     return {
@@ -266,23 +260,6 @@ function payloadFor(
       temperature: TEMPERATURE[request.action],
       max_tokens: budget,
       enable_thinking: thinking,
-      stream,
-    };
-  if (provider === 'glm')
-    return {
-      model,
-      messages,
-      temperature: TEMPERATURE[request.action],
-      max_tokens: budget,
-      thinking: { type: thinking ? 'enabled' : 'disabled' },
-      stream,
-    };
-  if (provider === 'minimax')
-    return {
-      model,
-      messages,
-      max_completion_tokens: budget,
-      thinking: { type: thinking ? 'enabled' : 'disabled' },
       stream,
     };
   return {
